@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPortal | Gestão Acadêmica Completa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Tela de Login/Registro -->
+        <div id="auth-container" class="edu-auth-wrapper">
+            <div class="edu-hero-section">
+                <div class="edu-logo-container">
+                    <div class="edu-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <span class="edu-logo-text">EduPortal</span>
+                </div>
+                <div class="edu-hero-content">
+                    <h1>Seu futuro<br>começa aqui.</h1>
+                    <ul class="edu-hero-features">
+                        <li><i class="far fa-copy"></i> Acesse notas e materiais</li>
+                        <li><i class="fas fa-users"></i> Conecte-se com professores</li>
+                        <li><i class="far fa-user"></i> Acompanhe seu desempenho</li>
+                    </ul>
+                </div>
+                <div class="edu-footer-copyright">© 2026 EduPortal. Todos os direitos reservados.</div>
+                <div class="abstract-dots"></div>
+                <div class="abstract-lines"></div>
+            </div>
+            <div class="edu-form-section">
+                <div class="edu-form-card">
+                    <div class="portal-badge"><span class="dot"></span> Portal do Aluno</div>
+                    
+                    <div id="login-form-container">
+                        <h2>Olá, estudante! 👋</h2>
+                        <p class="subtitle">Insira seu CPF para acessar sua área acadêmica.</p>
+                        <form id="login-form" onsubmit="handleLogin(event)">
+                            <div class="edu-input-group">
+                                <label for="login-cpf">CPF</label>
+                                <input type="text" id="login-cpf" required placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)">
+                            </div>
+                            <button type="submit" class="edu-btn-primary">Entrar <i class="fas fa-arrow-right"></i></button>
+                            <div class="edu-form-links">
+                                <a href="#" class="link-muted">Esqueceu o CPF?</a>
+                                <a href="#" onclick="showAuthTab('register')" class="link-primary">Primeiro acesso —</a>
+                            </div>
+                            <div class="edu-divider"><span>ou</span></div>
+                            <button type="button" class="edu-btn-secondary">Entrar com matrícula</button>
+                        </form>
+                    </div>
+
+                    <div id="register-form-container" class="hidden">
+                        <h2>Criar sua conta 👋</h2>
+                        <p class="subtitle">Preencha os dados para o seu primeiro acesso.</p>
+                        <form id="register-form" onsubmit="handleRegister(event)">
+                            <div class="edu-input-group">
+                                <label for="reg-name">Nome Completo</label>
+                                <input type="text" id="reg-name" required placeholder="Ex: João Silva">
+                            </div>
+                            <div class="edu-input-group">
+                                <label for="reg-cpf">CPF</label>
+                                <input type="text" id="reg-cpf" required placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)">
+                            </div>
+                            <div class="edu-input-group">
+                                <label for="reg-email">E-mail</label>
+                                <input type="email" id="reg-email" required placeholder="seu@email.com">
+                            </div>
+                            <div class="edu-input-group">
+                                <label for="reg-password">Senha</label>
+                                <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres" minlength="6">
+                            </div>
+                            <button type="submit" class="edu-btn-primary">Cadastrar <i class="fas fa-user-plus"></i></button>
+                            <div class="edu-form-links">
+                                <a href="#" onclick="showAuthTab('login')" class="link-primary">— Já tenho acesso</a>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="edu-version-info">Versão 1.2.0 · Suporte: <a href="mailto:ajuda@eduportal.com">ajuda@eduportal.com</a></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="main-container" class="hidden">
+            <aside class="nav-sidebar">
+                <div class="sidebar-logo">
+                    <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 15C10 10 14 6 19 6C24 6 28 10 28 15V25C28 30 24 34 19 34C14 34 10 30 10 25V15Z" stroke="#2563eb" stroke-width="4"/>
+                        <path d="M20 6V34" stroke="#2563eb" stroke-width="4"/>
+                    </svg>
+                    <div class="logo-text">
+                        <strong>Portal</strong>
+                        <span>do Aluno</span>
+                    </div>
+                </div>
+                <nav class="menu-items">
+                    <div class="menu-item active" onclick="showSection('home')" id="nav-home">
+                        <i class="fas fa-home"></i> Início
+                    </div>
+                    <div class="menu-item" onclick="showSection('curso')" id="nav-curso">
+                        <i class="fas fa-book-open"></i> Meu Curso
+                    </div>
+                    <div class="menu-item" onclick="showSection('financeiro')" id="nav-financeiro">
+                        <i class="fas fa-dollar-sign"></i> Financeiro
+                    </div>
+                    <div class="menu-item" onclick="showSection('secretaria')" id="nav-secretaria">
+                        <i class="fas fa-list-alt"></i> Secretaria
+                    </div>
+                    <div class="menu-item" onclick="showSection('solicitacoes')" id="nav-solicitacoes">
+                        <i class="fas fa-id-card-clip"></i> Minhas Solicitações
+                    </div>
+                    <div class="menu-divider"></div>
+                    <div class="menu-item" onclick="showSection('tarefas')" id="nav-tarefas">
+                        <i class="fas fa-tasks"></i> Tarefas <span class="badge-count" id="task-count">3</span>
+                    </div>
+                </nav>
+                <div class="sidebar-footer" onclick="handleLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <header class="top-bar">
+                    <div class="welcome-msg">
+                        <h2>Olá, <span id="user-display-name">Estudante</span>! 👋</h2>
+                        <small id="user-course-info">Engenharia de Software • 3º Semestre</small>
+                    </div>
+                    <div class="header-actions">
+                        <div class="notification-bell"><i class="far fa-bell"></i><span class="badge-dot"></span></div>
+                        <div class="profile-pic"><i class="fas fa-user"></i></div>
+                    </div>
+                </header>
+
+                <!-- Seção Home -->
+                <section id="section-home" class="content-section">
+                    <div class="summary-cards">
+                        <div class="summary-card">
+                            <div class="card-icon blue"><i class="fas fa-calendar-check"></i></div>
+                            <div class="card-info">
+                                <h4>Frequência</h4>
+                                <p>98%</p>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="card-icon green"><i class="fas fa-star"></i></div>
+                            <div class="card-info">
+                                <h4>Média Geral</h4>
+                                <p>8.5</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid-complex">
+                        <div class="grid-card main-area">
+                            <div class="card-header">
+                                <h3><i class="fas fa-clock"></i> Próximas Atividades</h3>
+                            </div>
+                            <ul id="agenda-list" class="styled-list"></ul>
+                        </div>
+                        <div class="grid-card side-area">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-pie"></i> Progresso</h3>
+                            </div>
+                            <div class="mini-progress-circle">
+                                <div class="progress-text">65%</div>
+                            </div>
+                            <p class="progress-subtext">Carga horária total concluída</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção Meu Curso -->
+                <section id="section-curso" class="content-section hidden">
+                    <div class="section-header-flex">
+                        <h3><i class="fas fa-book-open"></i> Grade Curricular - 3º Semestre</h3>
+                    </div>
+                    <div class="subjects-list-full" id="course-subjects-container">
+                        <!-- Conteúdo via JS -->
+                    </div>
+                </section>
+
+                <!-- Seção Financeiro -->
+                <section id="section-financeiro" class="content-section hidden">
+                    <div class="section-header-flex">
+                        <h3><i class="fas fa-dollar-sign"></i> Extrato Financeiro</h3>
+                    </div>
+                    <div class="financial-summary">
+                        <div class="fin-card">
+                            <span>Próximo Vencimento</span>
+                            <strong>10/04/2026</strong>
+                        </div>
+                        <div class="fin-card">
+                            <span>Valor da Mensalidade</span>
+                            <strong>R$ 850,00</strong>
+                        </div>
+                    </div>
+                    <div class="main-card">
+                        <table class="edu-table">
+                            <thead>
+                                <tr>
+                                    <th>Referência</th>
+                                    <th>Vencimento</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="finance-table-body">
+                                <!-- Conteúdo via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Seção Secretaria -->
+                <section id="section-secretaria" class="content-section hidden">
+                    <div class="section-header-flex">
+                        <h3><i class="fas fa-list-alt"></i> Serviços de Secretaria</h3>
+                    </div>
+                    <div class="documents-grid">
+                        <div class="doc-card" onclick="simulateDocIssue('Atestado de Matrícula')">
+                            <div class="doc-icon"><i class="fas fa-file-signature"></i></div>
+                            <h4>Atestado de Matrícula</h4>
+                            <p>Emissão imediata de comprovante de vínculo.</p>
+                        </div>
+                        <div class="doc-card" onclick="simulateDocIssue('Atestado de Frequência')">
+                            <div class="doc-icon"><i class="fas fa-calendar-check"></i></div>
+                            <h4>Atestado de Frequência</h4>
+                            <p>Comprovante de presença nas aulas presenciais.</p>
+                        </div>
+                        <div class="doc-card" onclick="simulateDocIssue('Carteira de Estudante')">
+                            <div class="doc-icon"><i class="fas fa-id-card"></i></div>
+                            <h4>Carteira de Estudante</h4>
+                            <p>Solicitar ou renovar sua identificação estudantil.</p>
+                        </div>
+                        <div class="doc-card" onclick="simulateDocIssue('Histórico Escolar')">
+                            <div class="doc-icon"><i class="fas fa-history"></i></div>
+                            <h4>Histórico Escolar</h4>
+                            <p>Documento oficial com notas e carga horária.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção Minhas Solicitações -->
+                <section id="section-solicitacoes" class="content-section hidden">
+                    <div class="section-header-flex">
+                        <h3><i class="fas fa-id-card-clip"></i> Histórico de Solicitações</h3>
+                    </div>
+                    <div class="main-card">
+                        <div id="requests-list">
+                            <!-- Conteúdo via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção Tarefas -->
+                <section id="section-tarefas" class="content-section hidden">
+                    <div class="section-header-flex">
+                        <h3>Minhas Matérias e Tarefas</h3>
+                        <div class="filter-tabs">
+                            <button class="tab-btn active">Todas</button>
+                            <button class="tab-btn">Pendentes</button>
+                            <button class="tab-btn">Concluídas</button>
+                        </div>
+                    </div>
+                    <div class="subjects-grid" id="subjects-container"></div>
+                    <div class="tasks-container-full">
+                        <div class="card-header">
+                            <h3><i class="fas fa-list-check"></i> Lista de Atividades</h3>
+                        </div>
+                        <div id="tasks-list-detailed"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
